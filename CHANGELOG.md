@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add the opt-in `arch/boundaries-workspaces` rule and the `workspace-boundaries` plugin entry point for repositories that only need explicit workspace boundaries.
+- Add an opt-in `architecture` entry point with explicit workspace roots, folder and filename roles, ordered import policies, and per-file explanations.
 
 ## 0.13.11
 

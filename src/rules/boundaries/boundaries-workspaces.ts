@@ -1,6 +1,6 @@
 import { defineRule } from '@oxlint/plugins'
 import { dirname, resolve, sep } from 'node:path'
-import { boundariesExportVisitors, boundariesLiteralSource } from '../../utils/boundaries.utils.ts'
+import { boundariesRelativeImportVisitors } from '../../utils/boundaries.utils.ts'
 import { optionsFirst } from '../../utils/options.utils.ts'
 import type { BoundariesWorkspacesOptions } from '../../types/boundaries.types.ts'
 import type { ESTree } from '@oxlint/plugins'
@@ -28,11 +28,7 @@ export const boundariesWorkspaces = defineRule({
       return roots.find((root) => path === root || path.startsWith(`${root}${sep}`))
     }
 
-    function boundaryCheck(node: ESTree.Node, source: string | undefined): void {
-      if (!source || !/^\.\.?($|\/)/.test(source)) {
-        return
-      }
-
+    function boundaryCheck(node: ESTree.Node, source: string): void {
       const target = boundaryOwner(resolve(dirname(context.filename), source))
 
       if (target && target !== owner) {
@@ -52,19 +48,7 @@ export const boundariesWorkspaces = defineRule({
 
         return owner !== undefined
       },
-      ImportDeclaration(node) {
-        boundaryCheck(node, node.source.value)
-      },
-      ...boundariesExportVisitors(boundaryCheck),
-      ImportExpression(node) {
-        boundaryCheck(node, boundariesLiteralSource(node))
-      },
-      TSImportType(node) {
-        boundaryCheck(node, node.source.value)
-      },
-      TSExternalModuleReference(node) {
-        boundaryCheck(node, node.expression.value)
-      },
+      ...boundariesRelativeImportVisitors(boundaryCheck),
     }
   },
 })
