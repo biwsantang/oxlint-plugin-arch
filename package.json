@@ -13,6 +13,14 @@
       "types": "./dist/preset/preset.d.ts",
       "default": "./dist/preset/preset.js"
     },
+    "./architecture": {
+      "types": "./dist/preset/preset-architecture.d.ts",
+      "default": "./dist/preset/preset-architecture.js"
+    },
+    "./workspace-boundaries": {
+      "types": "./dist/preset/preset-workspaces.d.ts",
+      "default": "./dist/preset/preset-workspaces.js"
+    },
     "./dillon-anti-slop": {
       "types": "./dist/vendor/dillon-anti-slop/index.d.ts",
       "default": "./dist/vendor/dillon-anti-slop/index.js"
@@ -25,7 +33,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "rm -rf dist && bun build src/index.ts src/preset/preset.ts src/vendor/dillon-anti-slop/index.ts --root src --outdir dist --target node --format esm --packages external && tsc --project tsconfig.build.json",
+    "build": "rm -rf dist && bun build src/index.ts src/preset/preset.ts src/preset/preset-architecture.ts src/preset/preset-workspaces.ts src/vendor/dillon-anti-slop/index.ts --root src --outdir dist --target node --format esm --packages external && tsc --project tsconfig.build.json",
     "test": "vitest run tests",
     "check": "bun run build && bun run lint && bun run typecheck && bun run test && bun run lint:dead && bun run lint:dupes && bun run docs:check",
     "docs": "bun scripts/docs.ts",

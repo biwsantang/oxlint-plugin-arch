@@ -4,12 +4,14 @@ import { backendRegistry } from './rules/backend/backend-registry.ts'
 import { backendServiceFunctions } from './rules/backend/backend-service-functions.ts'
 import { backendSqlLike } from './rules/backend/backend-sql-like.ts'
 import { backendTableOwner } from './rules/backend/backend-table-owner.ts'
+import { boundariesArchitecture } from './rules/boundaries/boundaries-architecture.ts'
 import { boundariesDeny } from './rules/boundaries/boundaries-deny.ts'
 import { boundariesImports } from './rules/boundaries/boundaries-imports.ts'
 import { boundariesNext } from './rules/boundaries/boundaries-next.ts'
 import { boundariesRpcDatabase } from './rules/boundaries/boundaries-rpc-database.ts'
 import { boundariesTanstack } from './rules/boundaries/boundaries-tanstack.ts'
 import { boundariesTokenOwner } from './rules/boundaries/boundaries-token-owner.ts'
+import { boundariesWorkspaces } from './rules/boundaries/boundaries-workspaces.ts'
 import { codeBranchOnce } from './rules/code/code-branch-once.ts'
 import { codeConstructor } from './rules/code/code-constructor.ts'
 import { codeDelegate } from './rules/code/code-delegate.ts'
@@ -100,6 +102,8 @@ import { typesNamespaceImport } from './rules/types/types-namespace-import.ts'
 import { typesService } from './rules/types/types-service.ts'
 import { typesUnknown } from './rules/types/types-unknown.ts'
 
+export type { ArchitectureOptions } from './preset/preset-architecture.ts'
+
 export default eslintCompatPlugin({
   meta: { name: 'arch' },
   rules: {
@@ -108,12 +112,14 @@ export default eslintCompatPlugin({
     'backend-service-functions': backendServiceFunctions,
     'backend-sql-like': backendSqlLike,
     'backend-table-owner': backendTableOwner,
+    'boundaries-architecture': boundariesArchitecture,
     'boundaries-deny': boundariesDeny,
     'boundaries-imports': boundariesImports,
     'boundaries-next': boundariesNext,
     'boundaries-rpc-database': boundariesRpcDatabase,
     'boundaries-tanstack': boundariesTanstack,
     'boundaries-token-owner': boundariesTokenOwner,
+    'boundaries-workspaces': boundariesWorkspaces,
     'code-branch-once': codeBranchOnce,
     'code-constructor': codeConstructor,
     'code-delegate': codeDelegate,

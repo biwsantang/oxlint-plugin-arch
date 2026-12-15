@@ -117,6 +117,30 @@ export function boundariesLiteralSource(node: PluginsTypes.ESTree.ImportExpressi
   return node.source.type === 'Literal' && typeof node.source.value === 'string' ? node.source.value : undefined
 }
 
+export function boundariesRelativeImportVisitors(check: (node: PluginsTypes.ESTree.Node, source: string) => void) {
+  function boundariesVisit(node: PluginsTypes.ESTree.Node, source: string | undefined): void {
+    if (source && /^\.\.?($|\/)/.test(source)) {
+      check(node, source)
+    }
+  }
+
+  return {
+    ...boundariesExportVisitors(boundariesVisit),
+    ImportDeclaration(node: PluginsTypes.ESTree.ImportDeclaration) {
+      boundariesVisit(node, node.source.value)
+    },
+    ImportExpression(node: PluginsTypes.ESTree.ImportExpression) {
+      boundariesVisit(node, boundariesLiteralSource(node))
+    },
+    TSImportType(node: PluginsTypes.ESTree.TSImportType) {
+      boundariesVisit(node, node.source.value)
+    },
+    TSExternalModuleReference(node: PluginsTypes.ESTree.TSExternalModuleReference) {
+      boundariesVisit(node, node.expression.value)
+    },
+  }
+}
+
 export function boundariesReport(context: PluginsTypes.Context, node: PluginsTypes.ESTree.Node, source: string, reason: string): void {
   context.report({
     node,
