@@ -10,6 +10,7 @@
   "include": [
     "src/index.ts",
     "src/preset/preset.ts",
+    "src/preset/preset-workspaces.ts",
     "src/vendor/dillon-anti-slop/index.ts"
   ]
 }

@@ -10,6 +10,7 @@ import { boundariesNext } from './rules/boundaries/boundaries-next.ts'
 import { boundariesRpcDatabase } from './rules/boundaries/boundaries-rpc-database.ts'
 import { boundariesTanstack } from './rules/boundaries/boundaries-tanstack.ts'
 import { boundariesTokenOwner } from './rules/boundaries/boundaries-token-owner.ts'
+import { boundariesWorkspaces } from './rules/boundaries/boundaries-workspaces.ts'
 import { codeBranchOnce } from './rules/code/code-branch-once.ts'
 import { codeConstructor } from './rules/code/code-constructor.ts'
 import { codeDelegate } from './rules/code/code-delegate.ts'
@@ -114,6 +115,7 @@ export default eslintCompatPlugin({
     'boundaries-rpc-database': boundariesRpcDatabase,
     'boundaries-tanstack': boundariesTanstack,
     'boundaries-token-owner': boundariesTokenOwner,
+    'boundaries-workspaces': boundariesWorkspaces,
     'code-branch-once': codeBranchOnce,
     'code-constructor': codeConstructor,
     'code-delegate': codeDelegate,

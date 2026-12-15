@@ -125,3 +125,7 @@ export interface BoundariesDenyOptions extends NamingCaptureOptions {
   calls?: Record<string, string>
   only?: BoundariesDenyOnly[]
 }
+
+export interface BoundariesWorkspacesOptions {
+  roots: string[]
+}
